@@ -1,0 +1,290 @@
+schema_version = 1
+kit_version = "4.0.0"
+workflow_version = "v4.0"
+project_name = "Deep-Neural-Network"
+profile_hash = "sha256:80314efca100a72c6c6dd66311575d3496de3c06c11dd5cf847ac048b2fd5a86"
+layers = ["core", "generic"]
+layer_versions = ["core@4.0.0", "generic@4.0.0"]
+
+[[managed_files]]
+path = ".agents/skills/game-systems-designer/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:5c7e83448bc4cb9dcd31b4eb8b40289d3837fe907abbfa914ec74ba152d39d72"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/planner-orchestrator/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:2e035967556046347e32d47f09aaac302a03352e721f8067656a7bc53f2941c2"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/secretary-router/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:fc648f4eb69e6b31a385881bb233e36aca0ca198b76146abbf1dedb00262b864"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/software-architect/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:c2e7ed654bb4476e7cab2de08475d792cd07075ccf8acaa09a7e0a523ccffea8"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/task-brief-writer/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:9ba13731b11ac05984cdcdba988d4da9f27ca6bae2cc1ff8618f395a2aa5bd43"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/unity2d-architect/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:57106a80001f9316ebc7d1169e5e64b75a0629e6f0d272d7d5554ad9bfe58cb9"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/watchdog-inspector/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:c097f9f9491279b8a8dd44484172b46ec0ea29e6b7cc87cf123ba6baa1f583f1"
+layers = ["core"]
+
+[[managed_files]]
+path = ".agents/skills/worker-engine/SKILL.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:4f79be5ff822d30a4bc4994b038454a3525b516e1a7cea8a058bec632ac4d0e7"
+layers = ["core"]
+
+[[managed_files]]
+path = ".gitattributes"
+ownership = "MANAGED_BLOCK"
+sha256 = "sha256:57e4536f2fb3da4595a6598832a464db0f7fd10a7e27ed69c136816541a7eb79"
+fragment_sha256 = "sha256:8cc4722a50eb14a34228184c810989da4df9d0dbcb533359869bfffc564dffa0"
+block_id = "core:core"
+layers = ["core"]
+
+[[managed_files]]
+path = ".gitignore"
+ownership = "MANAGED_BLOCK"
+sha256 = "sha256:33d6ada1d451b883c61cfdece82d9d60e91e66758f3dd43084ec5d7474d490dd"
+fragment_sha256 = "sha256:8199596cd1fa84b165477d645d0f4b35648e01835421abdae25c81971ed07d3d"
+block_id = "core:core"
+layers = ["core"]
+
+[[managed_files]]
+path = "AGENTS.md"
+ownership = "MANAGED_BLOCK"
+sha256 = "sha256:2b7d8adcc7b8c650ff72095792fb603cd947f7b875eca1bba6ed0cbc73638fc2"
+fragment_sha256 = "sha256:ad74624143475f234b7eda3f0e054ca0e9c00af4d24dd798ebb0816111a9e55e"
+block_id = "core:core"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/00-ContextManifest.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:ecf718136f1ba0161d41e3454e2375ab0e33ab87fee41a6aaa2a2e37b1c60da7"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/Acceptance.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:c64c4cd19d1dcf00eac2faf681577c2a7d0d68bac9e55554d847c689c8a1f06e"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/ApprovalRecord.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:f142d130de2914dd3051b9ca5771c666b0e7fe349eaaf264d3bd555ab66137bf"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/ContextUpdateProposal.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:86b4442066accd61604d171b49f8e31ad3429099c6c586e17ad12337c105a486"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/ExecutionReport-A01.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:a7682481eb58e8a425c6b0bbf1fc91d50a11925d0a14ee9e701f54a056fbe15e"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/Plan-v01.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:3444d70a8bbb477e66d7d6a9603175714823228e7b50b687e6e9c19f4f2c0c00"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/ReconReport.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:c816a7c8c42696693a080614c2c1fad9f8af26c0e2ef6f415f3ddba2d7a6aeda"
+layers = ["core"]
+
+[[managed_files]]
+path = "AgentContext/Tasks/Templates/TaskBrief.md"
+ownership = "KIT_OWNED"
+sha256 = "sha256:99f758990576076878fd7b999df2a28491bb8ef83c5017459e04baa5326ca00b"
+layers = ["core"]
+
+[[managed_files]]
+path = "README.md"
+ownership = "MANAGED_BLOCK"
+sha256 = "sha256:6a561ab1340542f864d5d6b40f136513d8dae6c25b919470f45120b6da004063"
+fragment_sha256 = "sha256:0830431001c362cbce144f644998c11722c87d46a1ee50d7e8ff578875c68f7f"
+block_id = "generic:generic"
+layers = ["generic"]
+
+[[managed_files]]
+path = "scripts/workflow-cli.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:4a8cfebf2f52ae5b0119c0b3b16efaa7fc1080b2b0a65fd4aee7169186bc0f12"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/__init__.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:aaafefd4310c8ebd74b86cb9a7cf512246963268c975d7bc6397f3da4d61779d"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/assembly.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:3ebfaea50a86f87a75545169194d31bba78feed6eaadae08a05283a558d8fd99"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/cli.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:d521e4328b8429bdfcf05f005a58d8efbc483970c1d443685fcc75c6ba83a931"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/commands.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:bf1ba9415a24408697aa7648d31d151ad70ef0b7ddb936adc42b4d3b9e646c4a"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/errors.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:74b9cd349e90c53c5d0ab38ecca24b6ae8780243ea662b9f356e067e866dd945"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/lifecycle.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:2755353d39439ec2803698349adccfb79cb241f627eab146b1f689530ff56c7b"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/lockfile.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:b1fce40d2d4c4d896b21bf8f74a5a02a919a639bdfb57f8904cfd3592944802d"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/merge.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:ec5105a0ca937cae415ed48e44260cc17766fe16f9b70e6fc6d328e5d95c8b16"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/profile.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:4212e562d3a46b4c7903fe002b9a2accbe71db86c9dcdf8fc9c25110bded0f85"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/repl.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:689e23291b007e211b0dd3dbf1ca38085575bd3681959020f24f41dd28b7bec3"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/stage_context.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:175684eaee153d69247f2cd5ba1fabf2ce30ec2294ba06a6e02370daa027f539"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/status.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:f7aea24be13e82220187e277f09709038c6089c0bb62b0dc94af2deab07813d2"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/ui.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:78410a3f369d6327ed261190d2480f46a6ff214cb1004e47d77eea6ceee5a1ec"
+layers = ["core"]
+
+[[managed_files]]
+path = "scripts/workflow_kit/validate_handover.py"
+ownership = "KIT_OWNED"
+sha256 = "sha256:ee1207be531b91c40d7e2cb450ff22f253860b4d1b78f95eb66a5d902d119e52"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/AgentReadme.md"
+sha256 = "sha256:2dbea8276255f785f711f3022ddfc108843e0e29efea09bb1b28cd9d9e3e3c9e"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/Architecture.md"
+sha256 = "sha256:617b4a1cf0068ad8c2bda5697c2e5c8ec7a538a20bf2ea1f6a708e3f50cc16f4"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/BuildAndTest.md"
+sha256 = "sha256:d0ac667a8ba75a7c5cfc3fb223f2cf6a2d75d7f4c66d1d95e1959a62e1fab465"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/CodingStandards.md"
+sha256 = "sha256:c801b44337a7e19f9ba32fb1bab2362748f49d060b517bbbea78f480e8d7de79"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/DecisionLog.md"
+sha256 = "sha256:682fd687f24c121ec8d79fd58dab2a66e3a4d123ce078bc53c1a1029593920a0"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/Dependencies.md"
+sha256 = "sha256:5252ffc8ca374a6c35611ff03bd442e1bb52aa79f2e7f9faa2846ad5d528c261"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/Evidence/.gitkeep"
+sha256 = "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/KnownIssues.md"
+sha256 = "sha256:583e3b7fe2c29253393218a124b8384aa87217440e61c84b8e49ecb33dc5fe81"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/Metrics.md"
+sha256 = "sha256:2a9c0f4d2f5e786f2ee1e95e2535c9f3aa9487abf8c30d61315ae377a6384076"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/ModuleMap.md"
+sha256 = "sha256:017180bd40b7bce14da7321b218ba4d08ad816a2f60bb457e47e5493348afdf5"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/ProjectBoard.md"
+sha256 = "sha256:5d08702cc5b8fc93b8784e25801af3b3a8a58632f0007a897b4cbbcb4ffda6f3"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/ProjectOverview.md"
+sha256 = "sha256:f44cda5850785216edc1aa4f8df011d8bb3c72382d62f7dc9211e9033b638a84"
+layers = ["core"]
+
+[[seeded_files]]
+path = "AgentContext/Tasks/.gitkeep"
+sha256 = "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+layers = ["core"]

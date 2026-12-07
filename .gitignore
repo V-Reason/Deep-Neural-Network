@@ -1,0 +1,18 @@
+# BEGIN AGENT_WORKFLOW_KIT:core:core
+# Agent Workflow Kit v4.0：AI 物理投喂箱只存在于本地
+AgentContext/Tasks/**/FeedDrop/
+AgentContext/Tasks/**/NeedFiles/
+AgentContext/.workflow-cache/
+__pycache__/
+*.py[cod]
+
+# 环境变量、密钥与本地临时产物
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+logs/
+tmp/
+*.log
+# END AGENT_WORKFLOW_KIT:core:core
