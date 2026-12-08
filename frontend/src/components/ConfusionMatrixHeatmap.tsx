@@ -3,6 +3,7 @@ import type { SubjectMetricDto } from "../types/api";
 
 interface ConfusionMatrixHeatmapProps {
   title: string;
+  subtitle?: string;
   accentVar: string;
   matrix: number[][];
   classSubjectIds: string[];
@@ -12,6 +13,7 @@ interface ConfusionMatrixHeatmapProps {
 
 export function ConfusionMatrixHeatmap({
   title,
+  subtitle,
   accentVar,
   matrix,
   classSubjectIds,
@@ -29,30 +31,22 @@ export function ConfusionMatrixHeatmap({
       <div className="card-header">
         <div>
           <h3 className="card-title">
-            <span
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: "50%",
-                background: accentVar,
-                display: "inline-block",
-              }}
-            />
+            <span className="dot" style={{ background: accentVar }} />
             {title}
           </h3>
-          <p className="card-subtitle">
-            行: 真实人物 (带 ★ 为随机抽中 Probe 测试人物) · 列: 样本库 K 类预测结果
-          </p>
         </div>
+        <span className="meta-line mono">
+          {subtitle ? `${subtitle} · ` : ""}★ Probe
+        </span>
       </div>
 
       <div style={{ overflowX: "auto" }}>
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: `84px repeat(${classSubjectIds.length}, minmax(28px, 1fr))`,
-            gap: "3px",
-            fontSize: "0.72rem",
+            gridTemplateColumns: `68px repeat(${classSubjectIds.length}, minmax(26px, 1fr))`,
+            gap: "2px",
+            fontSize: "0.7rem",
             alignItems: "center",
           }}
         >
@@ -64,11 +58,11 @@ export function ConfusionMatrixHeatmap({
               style={{
                 textAlign: "center",
                 color: probeSet.has(colIdx) ? "var(--text-primary)" : "var(--text-muted)",
-                fontSize: "0.66rem",
+                fontSize: "0.65rem",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
               }}
-              title={`预测类 #${colIdx}: ${subj}`}
+              title={subj}
             >
               {subj.replace("olivetti_", "s")}
             </div>
@@ -82,9 +76,9 @@ export function ConfusionMatrixHeatmap({
                 <div
                   className="mono"
                   style={{
-                    fontSize: "0.7rem",
+                    fontSize: "0.68rem",
                     color: isProbe ? "var(--text-primary)" : "var(--text-muted)",
-                    fontWeight: isProbe ? 700 : 400,
+                    fontWeight: isProbe ? 600 : 400,
                     paddingRight: "4px",
                     whiteSpace: "nowrap",
                   }}
@@ -95,13 +89,13 @@ export function ConfusionMatrixHeatmap({
                 </div>
                 {rowVals.map((count, colIdx) => {
                   const isDiag = rowIdx === colIdx;
-                  const intensity = count > 0 ? 0.18 + 0.72 * (count / maxCount) : 0;
+                  const intensity = count > 0 ? 0.1 + 0.32 * (count / maxCount) : 0;
                   const bg =
                     count === 0
                       ? "var(--bg-subtle)"
                       : isDiag
-                        ? `rgba(52, 211, 153, ${intensity.toFixed(2)})`
-                        : `rgba(251, 113, 133, ${intensity.toFixed(2)})`;
+                        ? `rgba(var(--heatmap-ok-rgb), ${intensity.toFixed(2)})`
+                        : `rgba(var(--heatmap-err-rgb), ${intensity.toFixed(2)})`;
                   return (
                     <button
                       key={`cell-${rowIdx}-${colIdx}`}
@@ -111,15 +105,15 @@ export function ConfusionMatrixHeatmap({
                       style={{
                         aspectRatio: "1 / 1",
                         border: "1px solid var(--border-subtle)",
-                        borderRadius: "4px",
+                        borderRadius: "3px",
                         background: bg,
                         color: count > 0 ? "var(--text-primary)" : "var(--text-muted)",
-                        fontSize: "0.72rem",
-                        fontWeight: count > 0 ? 700 : 400,
+                        fontSize: "0.7rem",
+                        fontWeight: count > 0 ? 600 : 400,
                         cursor: "pointer",
                         padding: 0,
                       }}
-                      title={`真实 ${subj} -> 预测 ${classSubjectIds[colIdx]}: ${count}`}
+                      title={`${subj} -> ${classSubjectIds[colIdx]}: ${count}`}
                     >
                       {count}
                     </button>
@@ -136,30 +130,31 @@ export function ConfusionMatrixHeatmap({
           className="mono"
           style={{
             marginTop: "0.75rem",
-            padding: "0.5rem 0.75rem",
-            borderRadius: "7px",
+            padding: "0.45rem 0.7rem",
+            borderRadius: "6px",
             background: "var(--bg-subtle)",
-            fontSize: "0.76rem",
+            fontSize: "0.74rem",
+            color: "var(--text-secondary)",
           }}
         >
-          单元格探针：真实人物{" "}
-          <strong>{classSubjectIds[selectedCell.row]}</strong> → 预测为{" "}
-          <strong>{classSubjectIds[selectedCell.col]}</strong>，样本数 ={" "}
-          <strong>{matrix[selectedCell.row]?.[selectedCell.col] ?? 0}</strong>
-          {selectedCell.row === selectedCell.col ? "（对角线正确识别）" : "（跨类混淆误判）"}
+          {classSubjectIds[selectedCell.row]} → {classSubjectIds[selectedCell.col]} ·{" "}
+          <strong style={{ color: "var(--text-primary)" }}>
+            {matrix[selectedCell.row]?.[selectedCell.col] ?? 0}
+          </strong>{" "}
+          {selectedCell.row === selectedCell.col ? "（命中）" : "（误判）"}
         </div>
       )}
 
-      <details style={{ marginTop: "0.85rem", fontSize: "0.8rem" }}>
-        <summary style={{ cursor: "pointer", color: "var(--text-secondary)", fontWeight: 600 }}>
-          展开逐人 Precision / Recall / F1 明细（共 {perSubjectMetrics.length} 类）
+      <details style={{ marginTop: "0.85rem", fontSize: "0.78rem" }}>
+        <summary style={{ cursor: "pointer", color: "var(--text-secondary)", fontWeight: 500 }}>
+          逐类指标 ({perSubjectMetrics.length})
         </summary>
         <table className="data-table tabular" style={{ marginTop: "0.5rem" }}>
           <thead>
             <tr>
-              <th>人物 ID</th>
-              <th>角色</th>
-              <th>Support</th>
+              <th>人物</th>
+              <th>分组</th>
+              <th>样本</th>
               <th>Precision</th>
               <th>Recall</th>
               <th>F1</th>
@@ -169,7 +164,7 @@ export function ConfusionMatrixHeatmap({
             {perSubjectMetrics.map((m) => (
               <tr key={m.class_index}>
                 <td className="mono">{m.subject_id}</td>
-                <td>{m.is_probe ? "★ Probe 测试" : "Gallery 样本库"}</td>
+                <td>{m.is_probe ? "★ Probe" : "Gallery"}</td>
                 <td>{m.support}</td>
                 <td>{(m.precision * 100).toFixed(1)}%</td>
                 <td>{(m.recall * 100).toFixed(1)}%</td>

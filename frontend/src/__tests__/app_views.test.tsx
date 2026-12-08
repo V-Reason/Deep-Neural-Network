@@ -284,31 +284,31 @@ describe("Deep Neural Network Studio Views", () => {
 
     // Switch convergence chart to Loss mode
     await act(async () => {
-      findButtonByText(container, "损失曲线 Loss").click();
+      findButtonByText(container, "损失").click();
     });
     expect(container.querySelector('svg[aria-label="Epoch loss convergence chart"]')).not.toBeNull();
 
     // Click confusion matrix cell (0,1) -> off-diagonal misprediction probe
     const cellButtons = Array.from(container.querySelectorAll("button")).filter(
-      (b) => b.title.includes("真实 olivetti_01 -> 预测 olivetti_02"),
+      (b) => b.title.includes("olivetti_01 -> olivetti_02"),
     );
     expect(cellButtons.length).toBeGreaterThan(0);
     await act(async () => {
       cellButtons[0].click();
     });
-    expect(container.textContent).toContain("单元格探针");
-    expect(container.textContent).toContain("跨类混淆误判");
+    expect(container.textContent).toContain("olivetti_01 → olivetti_02");
+    expect(container.textContent).toContain("误判");
 
-    // Toggle dark/light theme
-    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
-    await act(async () => {
-      findButtonByText(container, "浅色报告态").click();
-    });
+    // Toggle light/dark theme (light default)
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
     await act(async () => {
-      findButtonByText(container, "深色实验室").click();
+      findButtonByText(container, "深色").click();
     });
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    await act(async () => {
+      findButtonByText(container, "浅色").click();
+    });
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
   });
 
   it("renders empty-state CLI guidance when no comparison groups exist", async () => {
@@ -319,7 +319,7 @@ describe("Deep Neural Network Studio Views", () => {
       root.render(<App apiClient={client} />);
     });
 
-    expect(container.textContent).toContain("尚未检测到双引擎配对对比实验记录");
+    expect(container.textContent).toContain("暂无对比实验数据");
     expect(container.textContent).toContain("uv run dnn compare");
   });
 
@@ -330,7 +330,7 @@ describe("Deep Neural Network Studio Views", () => {
     });
 
     await act(async () => {
-      findButtonByText(container, "实时推理实验室").click();
+      findButtonByText(container, "推理").click();
     });
 
     const sampleBtn = container.querySelector(".sample-thumb-btn") as HTMLButtonElement | null;
@@ -340,8 +340,8 @@ describe("Deep Neural Network Studio Views", () => {
     });
 
     expect(client.inferFace).toHaveBeenCalledTimes(2);
-    expect(container.textContent).toContain("64×64 灰度张量");
-    expect(container.textContent).toContain("命中真实人物");
+    expect(container.textContent).toContain("64×64");
+    expect(container.textContent).toContain("命中");
     expect(container.textContent).toContain("96.00%");
 
     // Simulate backend ApiClientError on subsequent click
@@ -363,30 +363,30 @@ describe("Deep Neural Network Studio Views", () => {
 
     // Runs Explorer view
     await act(async () => {
-      findButtonByText(container, "实验历史台账").click();
+      findButtonByText(container, "记录").click();
     });
     expect(container.textContent).toContain("run_np_001");
     expect(container.textContent).toContain("run_pt_001");
 
     await act(async () => {
-      findButtonByText(container, "检视详情").click();
+      findButtonByText(container, "详情").click();
     });
     expect(client.getRunDetail).toHaveBeenCalledWith("run_np_001");
     expect(container.textContent).toContain("SHA-256");
-    expect(container.textContent).toContain("复制 CLI 复现命令");
+    expect(container.textContent).toContain("复制命令");
 
     // Overview & Phase 2 Extension Slot view
     await act(async () => {
-      findButtonByText(container, "总览与扩展架构").click();
+      findButtonByText(container, "概览").click();
     });
     expect(container.textContent).toContain("assgts_1_shallow_face");
     expect(container.textContent).toContain("assgts_2_deep_vision");
-    expect(container.textContent).toContain("PLANNED · Phase 2 扩展槽");
+    expect(container.textContent).toContain("PLANNED · Phase 2");
 
     // Navigate back via quick action button
     await act(async () => {
-      findButtonByText(container, "前往双引擎看板").click();
+      findButtonByText(container, "对照看板").click();
     });
-    expect(container.textContent).toContain("NumPy 纯手写浅层网络 vs PyTorch 工程版同基准对照");
+    expect(container.textContent).toContain("NumPy vs PyTorch");
   });
 });

@@ -1,14 +1,4 @@
-import {
-  Activity,
-  BarChart3,
-  Cpu,
-  Database,
-  Layers,
-  Moon,
-  RefreshCw,
-  Sparkles,
-  Sun,
-} from "lucide-react";
+import { Moon, RefreshCw, Sun } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ApiClientError, DnnApiClient, defaultApiClient } from "./api/client";
 import { ComparisonDashboardView } from "./components/ComparisonDashboardView";
@@ -32,7 +22,7 @@ interface AppProps {
 
 export function App({ apiClient = defaultApiClient }: AppProps) {
   const [activeTab, setActiveTab] = useState<ActiveTab>("comparison");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [health, setHealth] = useState<HealthResponseDto | null>(null);
   const [tasks, setTasks] = useState<TaskSpecDto[]>([]);
   const [comparisons, setComparisons] = useState<ComparisonSummaryDto[]>([]);
@@ -76,7 +66,7 @@ export function App({ apiClient = defaultApiClient }: AppProps) {
         setGlobalError(
           err instanceof Error
             ? err.message
-            : "无法连接 FastAPI 后端服务，请确认已启动 `uv run dnn serve`。",
+            : "后端未连接，请先运行 `uv run dnn serve`。",
         );
       }
     } finally {
@@ -93,7 +83,7 @@ export function App({ apiClient = defaultApiClient }: AppProps) {
       const detail = await apiClient.getComparisonDetail(groupId);
       setActiveComparison(detail);
     } catch (err) {
-      setGlobalError(err instanceof Error ? err.message : "加载对比组详情失败");
+      setGlobalError(err instanceof Error ? err.message : "加载对比组失败");
     }
   };
 
@@ -101,78 +91,75 @@ export function App({ apiClient = defaultApiClient }: AppProps) {
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand-group">
-            <div className="brand-mark">
-              <Cpu size={20} />
-            </div>
-            <div>
-              <h1 className="brand-title">Deep Neural Network Studio</h1>
-              <p className="brand-subtitle">
-                浅层人脸识别双引擎对照 (NumPy Handcrafted vs PyTorch) &amp; 统一视觉实验平台
-              </p>
-            </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+            <h1 className="brand-title">DNN Studio</h1>
+            <nav className="nav-tabs" aria-label="主导航">
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === "comparison" ? "active" : ""}`}
+                onClick={() => setActiveTab("comparison")}
+              >
+                对照
+              </button>
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === "playground" ? "active" : ""}`}
+                onClick={() => setActiveTab("playground")}
+              >
+                推理
+              </button>
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === "runs" ? "active" : ""}`}
+                onClick={() => setActiveTab("runs")}
+              >
+                记录
+              </button>
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === "overview" ? "active" : ""}`}
+                onClick={() => setActiveTab("overview")}
+              >
+                概览
+              </button>
+            </nav>
           </div>
 
-          <nav className="nav-tabs" aria-label="主工作区导航">
-            <button
-              type="button"
-              className={`nav-tab ${activeTab === "comparison" ? "active" : ""}`}
-              onClick={() => setActiveTab("comparison")}
-            >
-              <BarChart3 size={15} />
-              双引擎对照看板
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${activeTab === "playground" ? "active" : ""}`}
-              onClick={() => setActiveTab("playground")}
-            >
-              <Sparkles size={15} />
-              实时推理实验室
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${activeTab === "runs" ? "active" : ""}`}
-              onClick={() => setActiveTab("runs")}
-            >
-              <Database size={15} />
-              实验历史台账
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${activeTab === "overview" ? "active" : ""}`}
-              onClick={() => setActiveTab("overview")}
-            >
-              <Layers size={15} />
-              总览与扩展架构
-            </button>
-          </nav>
-
           <div className="toolbar-actions">
-            <span className={`badge ${health?.database_connected ? "badge-ok" : "badge-planned"}`}>
-              <Activity size={13} />
+            <span className="status-pill tabular">
+              <span
+                className="dot"
+                style={{
+                  background: health?.database_connected
+                    ? "var(--status-ok)"
+                    : loading
+                      ? "var(--text-muted)"
+                      : "var(--status-err)",
+                }}
+              />
               {health
-                ? `SQLite 在线 · ${health.total_runs} Runs`
+                ? `在线 · ${health.total_runs} Runs`
                 : loading
-                  ? "连接中..."
-                  : "后端离线"}
+                  ? "连接中"
+                  : "离线"}
             </span>
             <button
               type="button"
-              className="btn"
-              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-              title="切换深色科研风 / 浅色报告截图风"
+              className="btn btn-ghost"
+              onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+              title="切换主题"
             >
-              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-              {theme === "dark" ? "浅色报告态" : "深色实验室"}
+              {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+              {theme === "light" ? "深色" : "浅色"}
             </button>
             <button
               type="button"
-              className="btn"
+              className="btn btn-ghost"
               onClick={() => void loadBootstrapData()}
-              title="刷新实验数据"
+              title="刷新数据"
+              aria-label="刷新数据"
             >
-              <RefreshCw size={15} />
+              <RefreshCw size={14} />
             </button>
           </div>
         </div>
@@ -181,7 +168,7 @@ export function App({ apiClient = defaultApiClient }: AppProps) {
       <main className="main-container">
         {globalError && (
           <div className="alert-error" role="alert">
-            <strong>后端服务连接提示：</strong> {globalError}
+            {globalError}
           </div>
         )}
 

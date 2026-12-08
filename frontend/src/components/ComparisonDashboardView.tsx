@@ -1,4 +1,4 @@
-import { ArrowRightLeft, Copy, Terminal } from "lucide-react";
+import { Copy, Terminal } from "lucide-react";
 import { useState } from "react";
 import type { ComparisonDetailDto, ComparisonSummaryDto } from "../types/api";
 import { ConfusionMatrixHeatmap } from "./ConfusionMatrixHeatmap";
@@ -26,29 +26,29 @@ export function ComparisonDashboardView({
 
   if (!loading && !activeComparison) {
     return (
-      <div className="card" style={{ textAlign: "center", padding: "2.5rem 1.5rem" }}>
-        <Terminal size={36} style={{ color: "var(--accent-numpy)", marginBottom: "0.5rem" }} />
-        <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.15rem" }}>
-          尚未检测到双引擎配对对比实验记录
+      <div className="card" style={{ textAlign: "center", padding: "3rem 1.5rem" }}>
+        <Terminal size={28} style={{ color: "var(--text-muted)", marginBottom: "0.6rem" }} />
+        <h2 style={{ margin: "0 0 0.4rem", fontSize: "1rem", fontWeight: 600 }}>
+          暂无对比实验数据
         </h2>
-        <p className="card-subtitle" style={{ maxWidth: 560, margin: "0 auto 1.2rem" }}>
-          请先在项目根目录执行以下 CLI 命令，在同一随机种子、同一 10–15 人样本库与 5–10
-          人测试集下运行手写 NumPy 与 PyTorch 配对实验并写入 SQLite：
+        <p className="card-subtitle" style={{ marginBottom: "1rem" }}>
+          先在终端运行配对训练命令写入实验记录：
         </p>
         <pre
           className="mono"
           style={{
             background: "var(--bg-subtle)",
-            padding: "0.8rem 1rem",
-            borderRadius: "8px",
+            padding: "0.7rem 1rem",
+            borderRadius: "6px",
             display: "inline-block",
-            border: "1px solid var(--border-strong)",
-            fontSize: "0.82rem",
+            border: "1px solid var(--border-subtle)",
+            fontSize: "0.78rem",
+            margin: "0 0 1rem",
           }}
         >
           {CLI_COMPARE_CMD}
         </pre>
-        <div style={{ marginTop: "1rem", display: "flex", justifyContent: "center", gap: "0.6rem" }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: "0.5rem" }}>
           <button
             type="button"
             className="btn"
@@ -58,11 +58,11 @@ export function ComparisonDashboardView({
               setTimeout(() => setCopied(false), 1800);
             }}
           >
-            <Copy size={14} />
-            {copied ? "已复制命令" : "复制训练命令"}
+            <Copy size={13} />
+            {copied ? "已复制" : "复制命令"}
           </button>
           <button type="button" className="btn btn-primary" onClick={onRefresh}>
-            我已完成训练，刷新看板
+            刷新
           </button>
         </div>
       </div>
@@ -70,7 +70,7 @@ export function ComparisonDashboardView({
   }
 
   if (!activeComparison) {
-    return <div className="card">正在加载双引擎对比实验数据...</div>;
+    return <div className="card meta-line">加载中...</div>;
   }
 
   const npRun = activeComparison.runs.find((r) => r.engine === "numpy_mlp");
@@ -80,105 +80,94 @@ export function ComparisonDashboardView({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-      <div className="card">
-        <div className="card-header" style={{ marginBottom: "0.75rem" }}>
-          <div>
-            <h2 className="card-title">
-              <ArrowRightLeft size={18} style={{ color: "var(--accent-numpy)" }} />
-              NumPy 纯手写浅层网络 vs PyTorch 工程版同基准对照
-            </h2>
-            <p className="card-subtitle">
-              协议：数据源 <strong>{activeComparison.dataset_source}</strong> (
-              {activeComparison.dataset_id}) · 随机种子 <strong>Seed={activeComparison.seed}</strong>{" "}
-              · 样本库 <strong>{cfg.sampling.gallery_size} 人</strong> (训练{" "}
-              {activeComparison.protocol.train_sample_count} 张) · 随机抽样测试{" "}
-              <strong>{cfg.sampling.probe_size} 人</strong> (留出测试{" "}
-              {activeComparison.protocol.probe_sample_count} 张) · 特征{" "}
-              <strong>
-                {cfg.feature.feature_mode.toUpperCase()} ({cfg.feature.effective_output_dim} 维)
-              </strong>
-            </p>
+      <div className="page-header">
+        <div>
+          <h2 className="page-title">NumPy vs PyTorch</h2>
+          <div className="meta-line mono" style={{ marginTop: "0.2rem" }}>
+            {activeComparison.dataset_source} · seed={activeComparison.seed} · gallery{" "}
+            {cfg.sampling.gallery_size} ({activeComparison.protocol.train_sample_count}) / probe{" "}
+            {cfg.sampling.probe_size} ({activeComparison.protocol.probe_sample_count}) ·{" "}
+            {cfg.feature.feature_mode.toUpperCase()} {cfg.feature.effective_output_dim}d
           </div>
-          {groups.length > 0 && (
-            <label style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
-              对比实验组：{" "}
-              <select
-                className="select-input mono"
-                value={activeComparison.comparison_group_id}
-                onChange={(e) => onSelectGroup(e.target.value)}
-              >
-                {groups.map((g) => (
-                  <option key={g.comparison_group_id} value={g.comparison_group_id}>
-                    {g.comparison_group_id} ({g.dataset_source}, seed={g.seed})
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
+        </div>
+        {groups.length > 0 && (
+          <select
+            className="select-input mono"
+            aria-label="选择对比实验组"
+            value={activeComparison.comparison_group_id}
+            onChange={(e) => onSelectGroup(e.target.value)}
+          >
+            {groups.map((g) => (
+              <option key={g.comparison_group_id} value={g.comparison_group_id}>
+                {g.comparison_group_id} ({g.dataset_source}, seed={g.seed})
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+
+      <div className="grid-kpi">
+        <div className="kpi-card">
+          <div className="kpi-label">
+            <span className="dot" style={{ background: "var(--accent-numpy)" }} />
+            NumPy 识别率
+          </div>
+          <div className="kpi-value">
+            {npRun ? `${(npRun.primary_accuracy * 100).toFixed(2)}%` : "—"}
+          </div>
+          <div className="kpi-meta tabular">
+            Top-3 {npRun ? `${(npRun.metrics.probe_top3_accuracy * 100).toFixed(1)}%` : "—"} · F1{" "}
+            {npRun ? npRun.macro_f1.toFixed(4) : "—"}
+          </div>
         </div>
 
-        <div className="grid-kpi">
-          <div className="kpi-card">
-            <div className="kpi-label">NumPy 手写版识别率 (Probe)</div>
-            <div className="kpi-value" style={{ color: "var(--accent-numpy)" }}>
-              {npRun ? `${(npRun.primary_accuracy * 100).toFixed(2)}%` : "N/A"}
-            </div>
-            <div className="kpi-meta tabular">
-              Top-3: {npRun ? `${(npRun.metrics.probe_top3_accuracy * 100).toFixed(1)}%` : "-"} ·
-              Macro-F1: {npRun ? npRun.macro_f1.toFixed(4) : "-"}
-            </div>
+        <div className="kpi-card">
+          <div className="kpi-label">
+            <span className="dot" style={{ background: "var(--accent-pytorch)" }} />
+            PyTorch 识别率
           </div>
-
-          <div className="kpi-card">
-            <div className="kpi-label">PyTorch 工程版识别率 (Probe)</div>
-            <div className="kpi-value" style={{ color: "var(--accent-pytorch)" }}>
-              {ptRun ? `${(ptRun.primary_accuracy * 100).toFixed(2)}%` : "N/A"}
-            </div>
-            <div className="kpi-meta tabular">
-              Top-3: {ptRun ? `${(ptRun.metrics.probe_top3_accuracy * 100).toFixed(1)}%` : "-"} ·
-              Macro-F1: {ptRun ? ptRun.macro_f1.toFixed(4) : "-"}
-            </div>
+          <div className="kpi-value">
+            {ptRun ? `${(ptRun.primary_accuracy * 100).toFixed(2)}%` : "—"}
           </div>
-
-          <div className="kpi-card">
-            <div className="kpi-label">识别率差值 Δ (PyTorch - NumPy)</div>
-            <div className="kpi-value">
-              {delta.probe_accuracy_diff_pytorch_minus_numpy !== null
-                ? `${delta.probe_accuracy_diff_pytorch_minus_numpy >= 0 ? "+" : ""}${(
-                    delta.probe_accuracy_diff_pytorch_minus_numpy * 100
-                  ).toFixed(2)} pp`
-                : "N/A"}
-            </div>
-            <div className="kpi-meta">
-              同构参数量：{npRun?.parameter_count ?? "-"} vs {ptRun?.parameter_count ?? "-"} (
-              {cfg.training.activation.toUpperCase()}-{cfg.training.hidden_dim},{" "}
-              {cfg.training.optimizer})
-            </div>
+          <div className="kpi-meta tabular">
+            Top-3 {ptRun ? `${(ptRun.metrics.probe_top3_accuracy * 100).toFixed(1)}%` : "—"} · F1{" "}
+            {ptRun ? ptRun.macro_f1.toFixed(4) : "—"}
           </div>
+        </div>
 
-          <div className="kpi-card">
-            <div className="kpi-label">训练耗时与加速比</div>
-            <div className="kpi-value">
-              {delta.train_speedup_numpy_over_pytorch !== null
-                ? `${delta.train_speedup_numpy_over_pytorch.toFixed(2)}x`
-                : "N/A"}
-            </div>
-            <div className="kpi-meta tabular">
-              NumPy: {npRun ? `${npRun.train_duration_ms.toFixed(1)} ms` : "-"} · PyTorch:{" "}
-              {ptRun ? `${ptRun.train_duration_ms.toFixed(1)} ms (${ptRun.device})` : "-"}
-            </div>
+        <div className="kpi-card">
+          <div className="kpi-label">差值 Δ</div>
+          <div className="kpi-value">
+            {delta.probe_accuracy_diff_pytorch_minus_numpy !== null
+              ? `${delta.probe_accuracy_diff_pytorch_minus_numpy >= 0 ? "+" : ""}${(
+                  delta.probe_accuracy_diff_pytorch_minus_numpy * 100
+                ).toFixed(2)} pp`
+              : "—"}
+          </div>
+          <div className="kpi-meta mono">
+            {npRun?.parameter_count ?? "—"} params · {cfg.training.activation}-
+            {cfg.training.hidden_dim}
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-label">训练耗时</div>
+          <div className="kpi-value">
+            {delta.train_speedup_numpy_over_pytorch !== null
+              ? `${delta.train_speedup_numpy_over_pytorch.toFixed(2)}x`
+              : "—"}
+          </div>
+          <div className="kpi-meta tabular">
+            {npRun ? `${npRun.train_duration_ms.toFixed(1)} ms` : "—"} /{" "}
+            {ptRun ? `${ptRun.train_duration_ms.toFixed(1)} ms` : "—"}
           </div>
         </div>
       </div>
 
       <div className="card">
         <div className="card-header">
-          <div>
-            <h3 className="card-title">双引擎训练收敛曲线对比（{cfg.training.epochs} Epochs）</h3>
-            <p className="card-subtitle">
-              移动鼠标可精确检视任一轮次双引擎在留出 Probe 测试集与训练集上的表现
-            </p>
-          </div>
+          <h3 className="card-title">收敛曲线</h3>
+          <span className="meta-line mono">{cfg.training.epochs} epochs</span>
         </div>
         <ConvergenceChart
           seriesList={[
@@ -186,7 +175,7 @@ export function ComparisonDashboardView({
               ? [
                   {
                     engine: "numpy_mlp",
-                    label: "NumPy 手写 MLP",
+                    label: "NumPy",
                     colorVar: "var(--accent-numpy)",
                     history: npRun.metrics.epoch_history,
                   },
@@ -196,7 +185,7 @@ export function ComparisonDashboardView({
               ? [
                   {
                     engine: "pytorch_mlp",
-                    label: "PyTorch 工程 MLP",
+                    label: "PyTorch",
                     colorVar: "var(--accent-pytorch)",
                     history: ptRun.metrics.epoch_history,
                   },
@@ -209,7 +198,8 @@ export function ComparisonDashboardView({
       <div className="grid-2col">
         {npRun && (
           <ConfusionMatrixHeatmap
-            title={`NumPy 手写版混淆矩阵 (${npRun.run_id})`}
+            title="NumPy 混淆矩阵"
+            subtitle={npRun.run_id}
             accentVar="var(--accent-numpy)"
             matrix={npRun.metrics.confusion_matrix}
             classSubjectIds={npRun.protocol.class_subject_ids}
@@ -219,7 +209,8 @@ export function ComparisonDashboardView({
         )}
         {ptRun && (
           <ConfusionMatrixHeatmap
-            title={`PyTorch 工程版混淆矩阵 (${ptRun.run_id})`}
+            title="PyTorch 混淆矩阵"
+            subtitle={ptRun.run_id}
             accentVar="var(--accent-pytorch)"
             matrix={ptRun.metrics.confusion_matrix}
             classSubjectIds={ptRun.protocol.class_subject_ids}

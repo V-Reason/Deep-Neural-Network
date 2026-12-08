@@ -20,15 +20,15 @@ export function ConvergenceChart({ seriesList }: ConvergenceChartProps) {
 
   const nonEmpty = seriesList.filter((s) => s.history.length > 0);
   if (nonEmpty.length === 0) {
-    return <p className="card-subtitle">暂无 Epoch 收敛轨迹记录。</p>;
+    return <p className="card-subtitle">暂无轨迹数据。</p>;
   }
 
   const width = 680;
-  const height = 280;
-  const padLeft = 52;
-  const padRight = 20;
-  const padTop = 18;
-  const padBottom = 34;
+  const height = 250;
+  const padLeft = 46;
+  const padRight = 16;
+  const padTop = 14;
+  const padBottom = 28;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
 
@@ -62,8 +62,8 @@ export function ConvergenceChart({ seriesList }: ConvergenceChartProps) {
 
   return (
     <div>
-      <div className="card-header" style={{ marginBottom: "0.65rem" }}>
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", fontSize: "0.78rem" }}>
+      <div className="card-header" style={{ marginBottom: "0.75rem" }}>
+        <div style={{ display: "flex", gap: "1.1rem", flexWrap: "wrap", fontSize: "0.78rem" }}>
           {nonEmpty.map((s) => {
             const pt =
               s.history.find((h) => h.epoch === activeEpoch) ??
@@ -77,29 +77,37 @@ export function ConvergenceChart({ seriesList }: ConvergenceChartProps) {
                 ? `${(pt.train_accuracy * 100).toFixed(1)}%`
                 : pt.train_loss.toFixed(4);
             return (
-              <span key={s.engine} className="badge tabular" style={{ borderColor: s.colorVar }}>
-                <strong style={{ color: s.colorVar }}>{s.label}</strong>
-                <span>Epoch {pt.epoch}:</span>
-                <span>Probe={evalVal}</span>
-                <span style={{ color: "var(--text-muted)" }}>(Train={trainVal})</span>
-              </span>
+              <div
+                key={s.engine}
+                className="tabular"
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+              >
+                <span className="dot" style={{ background: s.colorVar }} />
+                <span style={{ fontWeight: 600 }}>{s.label}</span>
+                <span className="mono" style={{ color: "var(--text-secondary)" }}>
+                  E{pt.epoch} · {evalVal}
+                </span>
+                <span className="mono" style={{ color: "var(--text-muted)" }}>
+                  ({trainVal})
+                </span>
+              </div>
             );
           })}
         </div>
-        <div style={{ display: "flex", gap: "0.35rem" }}>
+        <div className="segmented">
           <button
             type="button"
-            className={`btn ${mode === "accuracy" ? "btn-primary" : ""}`}
+            className={`segmented-btn ${mode === "accuracy" ? "active" : ""}`}
             onClick={() => setMode("accuracy")}
           >
-            识别率曲线 Accuracy
+            准确率
           </button>
           <button
             type="button"
-            className={`btn ${mode === "loss" ? "btn-primary" : ""}`}
+            className={`segmented-btn ${mode === "loss" ? "active" : ""}`}
             onClick={() => setMode("loss")}
           >
-            损失曲线 Loss
+            损失
           </button>
         </div>
       </div>
@@ -130,14 +138,13 @@ export function ConvergenceChart({ seriesList }: ConvergenceChartProps) {
                 x2={width - padRight}
                 y2={y}
                 stroke="var(--chart-grid)"
-                strokeDasharray="3 3"
               />
               <text
                 x={padLeft - 8}
                 y={y + 4}
                 textAnchor="end"
-                fontSize="11"
-                fill="var(--text-secondary)"
+                fontSize="10.5"
+                fill="var(--text-muted)"
               >
                 {label}
               </text>
@@ -160,15 +167,15 @@ export function ConvergenceChart({ seriesList }: ConvergenceChartProps) {
                 d={buildPath(trainPts)}
                 fill="none"
                 stroke={s.colorVar}
-                strokeWidth="1.4"
-                strokeDasharray="4 4"
-                opacity="0.55"
+                strokeWidth="1.25"
+                strokeDasharray="3 3"
+                opacity="0.4"
               />
               <path
                 d={buildPath(evalPts)}
                 fill="none"
                 stroke={s.colorVar}
-                strokeWidth="2.4"
+                strokeWidth="2"
               />
             </g>
           );
@@ -180,20 +187,37 @@ export function ConvergenceChart({ seriesList }: ConvergenceChartProps) {
             y1={padTop}
             x2={toX(hoverEpoch)}
             y2={padTop + plotH}
-            stroke="var(--text-secondary)"
+            stroke="var(--border-strong)"
             strokeWidth="1"
-            strokeDasharray="2 2"
           />
         )}
 
         <text
+          x={padLeft}
+          y={height - 6}
+          textAnchor="start"
+          fontSize="10.5"
+          fill="var(--text-muted)"
+        >
+          1
+        </text>
+        <text
           x={padLeft + plotW / 2}
           y={height - 6}
           textAnchor="middle"
-          fontSize="11"
-          fill="var(--text-secondary)"
+          fontSize="10.5"
+          fill="var(--text-muted)"
         >
-          训练轮次 Epoch (1 – {maxEpoch}，实线: Probe 留出测试集 / 虚线: 训练集)
+          实线 Probe · 虚线 Train
+        </text>
+        <text
+          x={width - padRight}
+          y={height - 6}
+          textAnchor="end"
+          fontSize="10.5"
+          fill="var(--text-muted)"
+        >
+          {maxEpoch}
         </text>
       </svg>
     </div>
