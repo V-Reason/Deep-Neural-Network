@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deep-neural-network"
+version = "0.1.0"
+description = "Deep Neural Network assignments framework (NumPy handcrafted vs PyTorch)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.1,<3.0",
+    "pillow>=11.0,<13.0",
+    "scikit-learn>=1.6,<2.0",
+    "torch>=2.6,<3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10.0",
+    "ruff>=0.9,<1.0",
+    "mypy>=1.14,<2.0",
+]
+
+[project.scripts]
+dnn = "deep_neural_network.interfaces.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deep_neural_network"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+exclude = ["AgentContext", "scripts", "data", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+mypy_path = ["src"]
+exclude = ["^AgentContext/", "^scripts/", "^data/"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

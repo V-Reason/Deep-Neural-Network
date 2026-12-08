@@ -11,3 +11,4 @@ Workflow Version: v4.0
 
 | Task ID | 级别 | 状态 | 分支 | 当前 PLAN 版本 | 变更模块摘要 | 一句话结论 |
 | --- | --- | --- | --- | --- | --- | --- |
+| GD-2026-0001 | L2 | ACCEPTED | main | v02 | 核心框架 + 作业 1 浅层人脸识别(NumPy/PyTorch) + SQLite/CLI 底座（Phase 1A） | Watchdog 全量 PASS 且 CEO 已终审批准，回写提案已起草 |

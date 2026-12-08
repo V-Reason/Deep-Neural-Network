@@ -16,3 +16,15 @@ logs/
 tmp/
 *.log
 # END AGENT_WORKFLOW_KIT:core:core
+
+# Python / uv / local artifacts
+.venv/
+data/
+*.sqlite3*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+node_modules/
