@@ -15,5 +15,7 @@
 | `ruff` (dev) | `>=0.9,<1.0` | 代码检查与格式化门禁 | `GD-2026-0001` APPROVED |
 | `mypy` (dev) | `>=1.14,<2.0` | 严格静态类型检查门禁 | `GD-2026-0001` APPROVED |
 | `httpx` (dev) | `>=0.28,<1.0` | FastAPI `TestClient` 离线集成测试与 ASGI 烟雾请求客户端 | `GD-2026-0002` APPROVED |
+| `react` / `react-dom` / `lucide-react` (frontend) | `frontend/package.json` 锁定 | Phase 1C 展示前端 UI 运行时与图标库 | `GD-2026-0003` APPROVED |
+| `typescript` / `vite` / `@vitejs/plugin-react` / `vitest` / `jsdom` / `@types/react` / `@types/react-dom` (frontend dev) | `frontend/package.json` 锁定 | 前端严格类型检查、构建打包与离线单元/组件测试 | `GD-2026-0003` APPROVED |
 
-新增依赖、修改包清单或切换框架必须作为 Protected Change 重新审批（例如 Phase 1C 引入 `frontend/` Node/React/Vite 生态依赖须在 `GD-2026-0003` 中单独审批）。
+新增依赖、修改包清单或切换框架必须作为 Protected Change 重新审批（例如 Phase 2 切换 PyTorch CUDA Wheel 或新增深度学习依赖须在对应任务中单独审批）。

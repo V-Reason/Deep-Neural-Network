@@ -29,6 +29,14 @@ uv run dnn infer --image data/samples/offline_faces/s00/img_00.png --top-k 5 --f
 
 # 6. FastAPI 只读看板与实时单图推理服务启动
 uv run dnn serve --host 127.0.0.1 --port 8000
+
+# 7. 前端装配、严格类型检查、离线测试、生产构建与开发服务启动（Phase 1C）
+npm --prefix frontend install
+npm --prefix frontend run typecheck
+npm --prefix frontend run test
+npm --prefix frontend run build
+npm --prefix frontend run dev
+npm --prefix frontend run preview
 ```
 
 ## 证据

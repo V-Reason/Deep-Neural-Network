@@ -20,3 +20,4 @@
 | `src/deep_neural_network/interfaces/cli.py` | `interfaces.cli` | `dnn` CLI（`tasks`/`export-offline-sample`/`train`/`compare`/`runs`/`show-run`/`infer`/`serve`） | `main` | VERIFIED |
 | `src/deep_neural_network/interfaces/api/` | `interfaces.api` | FastAPI `/api/v1/*` 只读看板、内置样本与单图推理协议层（`app`/`routes`/`schemas`/`errors`/`samples`/`settings`） | `create_app` | VERIFIED |
 | `tests/` | `tests` | AST 架构边界、数值梯度校验、抽样、双引擎、CLI+SQLite 与 FastAPI 离线集成测试 | `uv run pytest -v` (34 passed) | VERIFIED |
+| `frontend/` | `frontend` | React 19 + TypeScript + Vite 作品集展示与实时推理前端及 Vitest 离线测试套件 | `npm --prefix frontend run dev` / `build` / `test` (14 passed) | VERIFIED |

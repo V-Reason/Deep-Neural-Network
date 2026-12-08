@@ -26,4 +26,5 @@ interfaces (container, cli, api)
 1. **训评入库流（CLI）**：`cli.py` -> `ExperimentService` -> `datasets.py`（Olivetti 缓存或 `directory` 离线目录）-> `sampling.py`（作业 1 10–15 / 5–10 零重叠划分）-> `FeaturePreprocessor`（训练集无泄漏 Z-score + 符号对齐 SVD-PCA）-> `numpy_mlp` / `pytorch_mlp` 双引擎同基准训练评测 -> `artifact_store.py`（`.npz allow_pickle=False` / `.pt weights_only=True` + 聚合 SHA-256）-> `sqlite_repo.py`（`data/experiments.sqlite3`，WAL 模式 + `foreign_keys=ON` + `contextlib.closing`）。
 2. **单图推理与看板查询流（CLI & FastAPI `/api/v1/*`）**：
    - `dnn serve` 启动 `interfaces/api/app.py`（Uvicorn ASGI），提供 9 条只读 `GET`（`/health`、`/tasks`、`/runs`、`/runs/{run_id}`、`/comparisons`、`/comparisons/latest`、`/comparisons/{group_id}`、`/samples`、`/samples/{sample_id}/image`）与 1 条无状态 `POST /api/v1/infer`（5 MB 硬限上传），复用 `InferenceService` 校验产物 SHA-256 并返回 Top-K 置信度与 `64×64` Base64 预处理预览图；所有领域异常统一映射为 `ErrorResponseDto`；默认放行 Vite 开发/预览 CORS。
-3. **Phase 2 扩展槽**：`infra/registry.py` 与 SQLite `tasks` 表已同时维护 `assgts_1_shallow_face` (`ACTIVE`) 与 `assgts_2_deep_vision` (`PLANNED`)。
+3. **Web 作品集展示台（`frontend/`）**：独立 React 19 + TypeScript + Vite SPA，通过 Vite `/api` 代理或 `VITE_API_BASE_URL` 对接 FastAPI `/api/v1/*` 全部 10 条只读与推理契约，提供双引擎对比看板（SVG 收敛曲线 + 混淆矩阵）、实时推理实验室、实验历史台账与总览扩展槽视图。
+4. **Phase 2 扩展槽**：`infra/registry.py` 与 SQLite `tasks` 表已同时维护 `assgts_1_shallow_face` (`ACTIVE`) 与 `assgts_2_deep_vision` (`PLANNED`)。
