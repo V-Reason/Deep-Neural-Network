@@ -17,5 +17,6 @@
 | `src/deep_neural_network/infra/artifact_store.py` | `infra.artifact_store` | 产物目录原子保存与聚合 SHA-256 校验 | `LocalArtifactStore` | VERIFIED |
 | `src/deep_neural_network/infra/sqlite_repo.py` | `infra.sqlite_repo` | SQLite WAL 仓储（`tasks` + `experiment_runs`） | `SqliteExperimentRepository` | VERIFIED |
 | `src/deep_neural_network/interfaces/container.py` | `interfaces.container` | 全项目唯一依赖注入组合根 | `build_container` | VERIFIED |
-| `src/deep_neural_network/interfaces/cli.py` | `interfaces.cli` | `dnn` CLI（`tasks`/`export-offline-sample`/`train`/`compare`/`runs`/`show-run`/`infer`） | `main` | VERIFIED |
-| `tests/` | `tests` | AST 架构边界、数值梯度校验、抽样、双引擎与 CLI+SQLite 离线集成测试 | `uv run pytest -v` (29 passed) | VERIFIED |
+| `src/deep_neural_network/interfaces/cli.py` | `interfaces.cli` | `dnn` CLI（`tasks`/`export-offline-sample`/`train`/`compare`/`runs`/`show-run`/`infer`/`serve`） | `main` | VERIFIED |
+| `src/deep_neural_network/interfaces/api/` | `interfaces.api` | FastAPI `/api/v1/*` 只读看板、内置样本与单图推理协议层（`app`/`routes`/`schemas`/`errors`/`samples`/`settings`） | `create_app` | VERIFIED |
+| `tests/` | `tests` | AST 架构边界、数值梯度校验、抽样、双引擎、CLI+SQLite 与 FastAPI 离线集成测试 | `uv run pytest -v` (34 passed) | VERIFIED |

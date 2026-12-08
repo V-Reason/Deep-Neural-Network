@@ -206,6 +206,25 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_infer.add_argument("--top-k", type=int, default=5, help="Number of Top-K predictions.")
 
+    p_serve = subparsers.add_parser(
+        "serve",
+        help="Start FastAPI read-only experiment dashboard & inference server.",
+    )
+    _add_common_storage_args(p_serve)
+    p_serve.add_argument("--host", type=str, default="127.0.0.1", help="Bind host address.")
+    p_serve.add_argument("--port", type=int, default=8000, help="Bind TCP port.")
+    p_serve.add_argument(
+        "--samples-dir",
+        type=Path,
+        default=Path("data/samples/offline_faces"),
+        help="Directory for read-only demo offline face samples.",
+    )
+    p_serve.add_argument(
+        "--reload",
+        action="store_true",
+        help="Enable auto-reload for development (uses environment settings).",
+    )
+
     return parser
 
 
@@ -382,6 +401,33 @@ def _handle_command(args: argparse.Namespace, container: AppContainer) -> int:
                     f"  #{item.rank}: {item.subject_id} "
                     f"(class={item.class_index}, confidence={item.confidence:.4f})"
                 )
+        return 0
+
+    if cmd == "serve":
+        import uvicorn
+
+        from deep_neural_network.interfaces.api import ApiSettings, create_app
+
+        env_settings = ApiSettings.from_env()
+        settings = ApiSettings(
+            db_path=args.db_path,
+            artifacts_dir=args.artifacts_dir,
+            cache_dir=args.cache_dir,
+            samples_dir=args.samples_dir,
+            cors_origins=env_settings.cors_origins,
+            max_upload_bytes=env_settings.max_upload_bytes,
+        )
+        if args.reload:
+            uvicorn.run(
+                "deep_neural_network.interfaces.api.app:create_default_app",
+                host=str(args.host),
+                port=int(args.port),
+                reload=True,
+                factory=True,
+            )
+        else:
+            app = create_app(settings=settings, container=container)
+            uvicorn.run(app, host=str(args.host), port=int(args.port))
         return 0
 
     print(f"Unknown command: {cmd}", file=sys.stderr)

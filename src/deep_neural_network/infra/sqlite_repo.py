@@ -176,16 +176,19 @@ class SqliteExperimentRepository:
             ).fetchone()
             return self._row_to_record(row) if row is not None else None
 
-    def list_runs(
-        self,
+    @staticmethod
+    def _build_run_filter_clause(
         *,
         task_id: str | None = None,
         comparison_group_id: str | None = None,
         engine: str | None = None,
-        limit: int = 50,
-    ) -> tuple[ExperimentRunRecord, ...]:
+        dataset_source: str | None = None,
+        require_group: bool = False,
+    ) -> tuple[str, list[object]]:
         clauses: list[str] = []
         params: list[object] = []
+        if require_group:
+            clauses.append("comparison_group_id IS NOT NULL")
         if task_id is not None:
             clauses.append("task_id = ?")
             params.append(task_id)
@@ -195,18 +198,103 @@ class SqliteExperimentRepository:
         if engine is not None:
             clauses.append("engine = ?")
             params.append(engine)
-
+        if dataset_source is not None:
+            clauses.append("dataset_source = ?")
+            params.append(dataset_source)
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        return where_sql, params
+
+    def list_runs(
+        self,
+        *,
+        task_id: str | None = None,
+        comparison_group_id: str | None = None,
+        engine: str | None = None,
+        dataset_source: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[ExperimentRunRecord, ...]:
+        where_sql, params = self._build_run_filter_clause(
+            task_id=task_id,
+            comparison_group_id=comparison_group_id,
+            engine=engine,
+            dataset_source=dataset_source,
+        )
         sql = f"""
             SELECT * FROM experiment_runs
             {where_sql}
-            ORDER BY created_at DESC
-            LIMIT ?;
+            ORDER BY created_at DESC, run_id ASC
+            LIMIT ? OFFSET ?;
         """
-        params.append(max(1, limit))
+        params.extend([max(1, limit), max(0, offset)])
         with contextlib.closing(self._connect()) as conn:
             rows = conn.execute(sql, tuple(params)).fetchall()
             return tuple(self._row_to_record(r) for r in rows)
+
+    def count_runs(
+        self,
+        *,
+        task_id: str | None = None,
+        comparison_group_id: str | None = None,
+        engine: str | None = None,
+        dataset_source: str | None = None,
+    ) -> int:
+        where_sql, params = self._build_run_filter_clause(
+            task_id=task_id,
+            comparison_group_id=comparison_group_id,
+            engine=engine,
+            dataset_source=dataset_source,
+        )
+        sql = f"SELECT COUNT(*) AS cnt FROM experiment_runs {where_sql};"
+        with contextlib.closing(self._connect()) as conn:
+            row = conn.execute(sql, tuple(params)).fetchone()
+            return int(row["cnt"]) if row is not None else 0
+
+    def list_comparison_group_ids(
+        self,
+        *,
+        task_id: str | None = None,
+        dataset_source: str | None = None,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> tuple[str, ...]:
+        where_sql, params = self._build_run_filter_clause(
+            task_id=task_id,
+            dataset_source=dataset_source,
+            require_group=True,
+        )
+        sql = f"""
+            SELECT comparison_group_id, MAX(created_at) AS latest_created_at
+            FROM experiment_runs
+            {where_sql}
+            GROUP BY comparison_group_id
+            ORDER BY latest_created_at DESC, comparison_group_id DESC
+            LIMIT ? OFFSET ?;
+        """
+        params.extend([max(1, limit), max(0, offset)])
+        with contextlib.closing(self._connect()) as conn:
+            rows = conn.execute(sql, tuple(params)).fetchall()
+            return tuple(str(r["comparison_group_id"]) for r in rows)
+
+    def count_comparison_groups(
+        self,
+        *,
+        task_id: str | None = None,
+        dataset_source: str | None = None,
+    ) -> int:
+        where_sql, params = self._build_run_filter_clause(
+            task_id=task_id,
+            dataset_source=dataset_source,
+            require_group=True,
+        )
+        sql = f"""
+            SELECT COUNT(DISTINCT comparison_group_id) AS cnt
+            FROM experiment_runs
+            {where_sql};
+        """
+        with contextlib.closing(self._connect()) as conn:
+            row = conn.execute(sql, tuple(params)).fetchone()
+            return int(row["cnt"]) if row is not None else 0
 
     @staticmethod
     def _row_to_record(row: sqlite3.Row) -> ExperimentRunRecord:

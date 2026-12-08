@@ -5,7 +5,7 @@
 采用严格四层单向依赖架构（已由 `tests/unit/test_architecture_boundaries.py` AST 静态测试强制门禁，VERIFIED）：
 
 ```text
-interfaces (container, cli, [api in GD-2026-0002])
+interfaces (container, cli, api)
     ├──> application (sampling, experiment_service, inference_service)
     │        └──> domain (errors, models, ports, preprocessing, numpy_mlp_core)
     └──> infra (registry, engines/*, datasets, artifact_store, sqlite_repo)
@@ -19,10 +19,11 @@ interfaces (container, cli, [api in GD-2026-0002])
 
 ## 组合根
 
-- `src/deep_neural_network/interfaces/container.py` 是全项目的唯一依赖注入组合根，统一装配 `TaskRegistry`、`DatasetLoader`、`ArtifactStore`、`SqliteExperimentRepository`、`ExperimentService` 与 `InferenceService`。后续 Phase 1B FastAPI 后端应直接复用该组合根，避免重复拼装基础设施依赖。
+- `src/deep_neural_network/interfaces/container.py` 是全项目的唯一依赖注入组合根，统一装配 `TaskRegistry`、`DatasetLoader`、`ArtifactStore`、`SqliteExperimentRepository`、`ExperimentService` 与 `InferenceService`。`interfaces/cli.py` 与 `interfaces/api/app.py` 均直接复用该组合根。
 
 ## 生命周期 / 数据流
 
 1. **训评入库流（CLI）**：`cli.py` -> `ExperimentService` -> `datasets.py`（Olivetti 缓存或 `directory` 离线目录）-> `sampling.py`（作业 1 10–15 / 5–10 零重叠划分）-> `FeaturePreprocessor`（训练集无泄漏 Z-score + 符号对齐 SVD-PCA）-> `numpy_mlp` / `pytorch_mlp` 双引擎同基准训练评测 -> `artifact_store.py`（`.npz allow_pickle=False` / `.pt weights_only=True` + 聚合 SHA-256）-> `sqlite_repo.py`（`data/experiments.sqlite3`，WAL 模式 + `foreign_keys=ON` + `contextlib.closing`）。
-2. **单图推理流（CLI / 后续 API）**：输入图像字节或路径 -> `InferenceService` -> 校验产物 SHA-256 -> 安全反序列化预处理器与模型权重 -> 返回 Top-K 置信度与 Base64 预处理预览图。
+2. **单图推理与看板查询流（CLI & FastAPI `/api/v1/*`）**：
+   - `dnn serve` 启动 `interfaces/api/app.py`（Uvicorn ASGI），提供 9 条只读 `GET`（`/health`、`/tasks`、`/runs`、`/runs/{run_id}`、`/comparisons`、`/comparisons/latest`、`/comparisons/{group_id}`、`/samples`、`/samples/{sample_id}/image`）与 1 条无状态 `POST /api/v1/infer`（5 MB 硬限上传），复用 `InferenceService` 校验产物 SHA-256 并返回 Top-K 置信度与 `64×64` Base64 预处理预览图；所有领域异常统一映射为 `ErrorResponseDto`；默认放行 Vite 开发/预览 CORS。
 3. **Phase 2 扩展槽**：`infra/registry.py` 与 SQLite `tasks` 表已同时维护 `assgts_1_shallow_face` (`ACTIVE`) 与 `assgts_2_deep_vision` (`PLANNED`)。

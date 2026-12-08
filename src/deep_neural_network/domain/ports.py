@@ -117,5 +117,32 @@ class ExperimentRepository(Protocol):
         task_id: str | None = None,
         comparison_group_id: str | None = None,
         engine: str | None = None,
+        dataset_source: str | None = None,
         limit: int = 50,
+        offset: int = 0,
     ) -> tuple[ExperimentRunRecord, ...]: ...
+
+    def count_runs(
+        self,
+        *,
+        task_id: str | None = None,
+        comparison_group_id: str | None = None,
+        engine: str | None = None,
+        dataset_source: str | None = None,
+    ) -> int: ...
+
+    def list_comparison_group_ids(
+        self,
+        *,
+        task_id: str | None = None,
+        dataset_source: str | None = None,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> tuple[str, ...]: ...
+
+    def count_comparison_groups(
+        self,
+        *,
+        task_id: str | None = None,
+        dataset_source: str | None = None,
+    ) -> int: ...

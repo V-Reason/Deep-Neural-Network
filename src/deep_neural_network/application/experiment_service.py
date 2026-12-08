@@ -60,13 +60,58 @@ class ExperimentService:
         task_id: str | None = None,
         comparison_group_id: str | None = None,
         engine: str | None = None,
+        dataset_source: str | None = None,
         limit: int = 50,
+        offset: int = 0,
     ) -> tuple[ExperimentRunRecord, ...]:
         return self._repository.list_runs(
             task_id=task_id,
             comparison_group_id=comparison_group_id,
             engine=engine,
+            dataset_source=dataset_source,
             limit=limit,
+            offset=offset,
+        )
+
+    def count_runs(
+        self,
+        *,
+        task_id: str | None = None,
+        comparison_group_id: str | None = None,
+        engine: str | None = None,
+        dataset_source: str | None = None,
+    ) -> int:
+        return self._repository.count_runs(
+            task_id=task_id,
+            comparison_group_id=comparison_group_id,
+            engine=engine,
+            dataset_source=dataset_source,
+        )
+
+    def list_comparison_group_ids(
+        self,
+        *,
+        task_id: str | None = None,
+        dataset_source: str | None = None,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> tuple[str, ...]:
+        return self._repository.list_comparison_group_ids(
+            task_id=task_id,
+            dataset_source=dataset_source,
+            limit=limit,
+            offset=offset,
+        )
+
+    def count_comparison_groups(
+        self,
+        *,
+        task_id: str | None = None,
+        dataset_source: str | None = None,
+    ) -> int:
+        return self._repository.count_comparison_groups(
+            task_id=task_id,
+            dataset_source=dataset_source,
         )
 
     def get_run(self, run_id: str) -> ExperimentRunRecord | None:
